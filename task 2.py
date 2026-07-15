@@ -1,5 +1,5 @@
 import requests
-
+import pandas as pd
 URL="https://api.open-meteo.com/v1/forecast"
 params ={"latitude":50.90806,
          "longitude":34.80333,
@@ -12,8 +12,11 @@ if response.status_code == 200:
 else:
     print(f"Дані не отримано {response.status_code}")
 
-data_weather=response.json()
-print(data_weather)
-for i in range(5):
-    print(data_weather["hourly"]["time"][i], data_weather["hourly"]["temperature_2m"][i])
-
+raw_data=response.json()
+# for i in range(5):
+#     print(data_weather["hourly"]["time"][i], data_weather["hourly"]["temperature_2m"][i])
+data_weather=pd.DataFrame(raw_data["hourly"])
+# temp_more_20= data_weather[data_weather["temperature_2m"]>20]
+# temp_more_20.to_csv("temp_more_20.csv", index=False)
+# print(temp_more_20)
+print(data_weather.describe())
